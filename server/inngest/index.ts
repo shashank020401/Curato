@@ -183,7 +183,7 @@ const autoAssignRider = inngest.createFunction({
         //* Find Active Rider Not Currently DElivering
         const busyOrders = await prisma.order.findMany({
             where: {
-                status: { in: ['Assigned', 'Packed', 'Out For Delivery'] },
+                status: { in: ['Assigned', 'Packed', 'Out for Delivery'] },
                 deliveryPartnerId: { not: null }
             },
             select: { deliveryPartnerId: true }

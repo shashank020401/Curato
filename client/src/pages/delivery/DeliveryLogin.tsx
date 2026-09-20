@@ -1,23 +1,46 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { heroSectionData, assets } from "../../assets/assets";
+import api from "../../config/api";
+import toast from "react-hot-toast";
 
 
 export default function DeliveryLogin() {
+
+    const navigate = useNavigate()
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
+        setLoading(true)
+
+        try {
+            const { data } = await api.post('/delivery/login', { email, password })
+            localStorage.setItem('delivery_token', data.token)
+            localStorage.setItem('delivery_partner', JSON.stringify(data.partner))
+            toast.success('Login Successful')
+            navigate('/delivery')
+        } catch (error: any) {
+            toast.error(error?.response?.data?.message || error?.message)
+        } finally {
+            setLoading(false)
+        }
 
     };
+
+    useEffect(() => {
+        if (localStorage.getItem('delivery_token')) {
+            navigate('/delivery')
+        }
+    }, [])
 
     return (
         <div className="min-h-screen flex">
             {/* Left Side */}
             <div className="hidden lg:flex lg:w-1/2 bg-app-green relative items-center justify-center">
-                <img src={heroSectionData.hero_image} alt="" className="absolute inset-0 object-cover h-full bg-center opacity-10" />
+                <img src={heroSectionData.hero_image} alt="" className="absolute inset-0 object-cover h-full bg-center opacity-30" />
                 <div className="relative text-center px-12">
                     <h2 className="text-4xl font-semibold text-white mb-4">Delivery Partner Portal</h2>
                     <p className="text-white/60 font-bold text-xl max-w-sm mx-auto">Manage your deliveries and keep customers happy.</p>

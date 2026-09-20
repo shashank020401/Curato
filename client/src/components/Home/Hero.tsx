@@ -26,7 +26,7 @@ const Hero = () => {
                     <p className="text-base text-white/70 leading-relaxed mb-8 max-w-md">{heroSectionData.description}</p>
 
                     <div className="flex flex-wrap gap-3">
-                        <Link to='/products' className="px-7 py-3 bg-blue-500 text-white font-semibold rounded-full hover:bg-blue-600 transition-all flex-center gap-2 active:scale-[0.98]">
+                        <Link to='/products' className="px-7 py-3 bg-white text-black font-semibold rounded-full hover:bg-black hover:text-white transition-all flex-center gap-2 active:scale-[0.98]">
                             Shop Now <ArrowRightIcon className="size-4" />
                         </Link>
 

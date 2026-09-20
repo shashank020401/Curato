@@ -2,6 +2,8 @@ import { useState } from "react";
 import { assets, heroSectionData } from "../assets/assets";
 import { Link } from "react-router-dom";
 import { LockIcon, UserIcon, MailIcon, Loader2Icon } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import toast from "react-hot-toast";
 
 
 const Login = () => {
@@ -12,10 +14,22 @@ const Login = () => {
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
 
+    const { login, register } = useAuth()
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
-        setTimeout(() => window.location.href = "/", 1000);
+        try {
+            if (isLoginState) {
+                await login(email, password)
+            } else {
+                await register(name, email, password)
+            }
+        } catch (error: any) {
+            toast.error(error.response?.data?.message || error?.message)
+        } finally {
+            setLoading(false)
+        }
     };
 
     return (
@@ -25,7 +39,7 @@ const Login = () => {
             {/* Left Side - Branding */}
             <div className='hidden lg:flex lg:w-1/2 bg-app-green relative items-center justify-center'>
 
-                <img src={heroSectionData.hero_image} alt='Hero' className='absolute inset-0 object-cover h-full bg-center opacity-10' />
+                <img src={heroSectionData.hero_image} alt='Hero' className='absolute inset-0 object-cover h-full bg-center opacity-30' />
                 <div className='relative text-center px-12'>
                     <h1 className='text-5xl font-semibold text-white mb-4'> What’s Going in Your Cart?</h1>
                     <p className='text-white/90 font-serif text-2xl max-w-sm mx-auto font-bold'><span className='text-[#f63513]'>Shop</span> Fresh. <span className='text-[#f63513]'>Shop</span> Fast. <span className='text-[#f63513]'>Get</span> It Delivered.</p>

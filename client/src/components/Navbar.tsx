@@ -4,11 +4,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import { assets } from '../assets/assets'
 import { ArrowUpRightIcon, ChevronDownIcon, LogOutIcon, MapPinIcon, MenuIcon, PackageIcon, SearchIcon, ShieldIcon, ShoppingCartIcon, UserIcon, XIcon } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useAuth } from '../context/AuthContext'
 
 
 const Navbar = () => {
 
-    const user: any = { name: "Tara Saanvi", email: "tarasaanvi02@gmail.com", isAdmin: true }
+    const {user,logout}=useAuth()
     const { cartCount, setIsCartOpen } = useCart()
     const [searchQuery, setSearchQuery] = useState("")
     const [userMenuOpen, setUserMenuOpen] = useState(false)
@@ -24,6 +25,7 @@ const Navbar = () => {
     }
 
     const handleLogout = () => {
+        logout()
         setUserMenuOpen(false)
         navigate('/')
     }
@@ -80,7 +82,7 @@ const Navbar = () => {
                             ) : (
                                 <div className='flex-center gap-2'>
 
-                                    <Link to='/login' className='hidden md:flex items-center gap-2 px-4 py-2 text-md font-semibold text-white bg-blue-500 rounded-full hover:bg-green-950-light transition-colors'>
+                                    <Link to='/login' className='hidden md:flex items-center gap-2 px-4 py-2 text-md font-semibold text-white bg-black rounded-full hover:bg-green-950-light transition-colors'>
                                         <UserIcon size={20} /> Sign In
                                     </Link>
                                     {userMenuOpen ? <XIcon className='relative' onClick={() => setUserMenuOpen(!userMenuOpen)} /> : <MenuIcon className='md:hidden' onClick={() => setUserMenuOpen(!userMenuOpen)} />}

@@ -47,7 +47,7 @@ export const getMyDeliveries = async (req: Request, res: Response) => {
     const where: any = { deliveryPartnerId: req.partner!.id }
 
     if (status === 'active') {
-        where.status = { in: ['Assigned', 'Packed', 'Out For Delivery'] }
+        where.status = { in: ['Assigned', 'Packed', 'Out for Delivery'] }
     } else if (status === 'completed') {
         where.status = { in: ['Delivered', 'Cancelled'] }
     }
@@ -137,7 +137,7 @@ export const cancelDelivery = async (req: Request, res: Response) => {
 export const updateDeliveryStatus = async (req: Request, res: Response) => {
 
     const { status } = req.body
-    const allowedStatuses = ['Packed', 'Out For Delivery']
+    const allowedStatuses = ['Packed', 'Out for Delivery']
 
     if (!allowedStatuses.includes(status)) {
         return res.status(400).json({ message: 'Invalid Status Update' })
@@ -168,7 +168,7 @@ export const updateLocation = async (req: Request, res: Response) => {
         where: {
             id: req.params.id as string,
             deliveryPartnerId: req.partner!.id,
-            status: { in: ['Assigned', 'Packed', 'Out For Delivery'] }
+            status: { in: ['Assigned', 'Packed', 'Out for Delivery'] }
         }
     })
 
