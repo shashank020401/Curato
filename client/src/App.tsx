@@ -8,6 +8,8 @@ import Products from "./pages/Products"
 import ProductPage from "./pages/ProductPage"
 import SearchResults from "./pages/SearchResults"
 import FlashDeals from "./pages/FlashDeals"
+import Privacy from "./pages/Privacy"
+import Terms from "./pages/Terms"
 import Checkout from "./pages/Checkout"
 import MyOrders from "./pages/MyOrders"
 import OrderTracking from "./pages/OrderTracking"
@@ -22,6 +24,7 @@ import AdminDeliveryPartners from "./pages/admin/AdminDeliveryPartners"
 import DeliveryLogin from "./pages/delivery/DeliveryLogin"
 import DeliveryLayout from "./pages/delivery/DeliveryLayout"
 import DeliveryDashboard from "./pages/delivery/DeliveryDashboard"
+
 
 const App = () => {
   return (
@@ -42,6 +45,8 @@ const App = () => {
           <Route path='products/:id' element={<ProductPage />} />
           <Route path='search' element={<SearchResults />} />
           <Route path='deals' element={<FlashDeals />} />
+          <Route path='privacy' element={<Privacy />} />
+          <Route path='terms' element={<Terms />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path='checkout' element={<Checkout />} />

@@ -74,16 +74,16 @@ export const footerData = {
         {
             title: "Customer Service",
             links: [
-                { label: "My Account", to: "#" },
-                { label: "Order History", to: "#" },
-                { label: "Addresses", to: "#" },
-                { label: "Help Center", href: "#" },
+                { label: "Products", to: "/products" },
+                { label: "Order History", to: "/orders" },
+                { label: "Addresses", to: "/addresses" },
+                { label: "Privacy Policy", to: "/privacy" },
             ],
         },
     ],
 
     contact: [
-        { icon: MapPinIcon, text: "Karnataka, India" },
+        { icon: MapPinIcon, text: "Banglore, Karnataka, India" },
         { icon: PhoneIcon, text: "+91 8700000122" },
         { icon: MailIcon, text: "curatoadmin@gmail.com", href: "mailto:curatoadmin@gmail.com" },
     ],
@@ -91,8 +91,8 @@ export const footerData = {
     bottom: {
         copyright: "© 2026 Greatstack. All rights reserved.",
         links: [
-            { label: "Privacy Policy", href: "#" },
-            { label: "Terms of Service", href: "#" },
+            { label: "Privacy Policy", to: "/privacy" },
+            { label: "Terms of Service", to: "/terms" },
         ],
     },
 };
