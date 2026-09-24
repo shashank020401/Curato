@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { assets, footerData } from "../assets/assets"
+import { assets, footerData, type FooterLink } from "../assets/assets"
 
 
 const Footer = () => {
@@ -33,17 +33,21 @@ const Footer = () => {
                         <div key={i}>
                             <h3 className="text-sm font-semibold uppercase mb-4">{section.title}</h3>
                             <ul className="space-y-2.5">
-                                {section.links.map((link, i) => (
-                                    <li key={i}>
-                                        {link.to ? (
-                                            <Link to={link.to} className="text-sm text-white/70 hover:text-white">
-                                                {link.label}
-                                            </Link>
-                                        ) : (
-                                            <a href={link.href} className="text-sm text-white/70 hover:text-white">{link.label}</a>
-                                        )}
-                                    </li>
-                                ))}
+                                {section.links.map((link: FooterLink, i) => {
+                                    const externalLink = link as { label: string; href: string };
+
+                                    return (
+                                        <li key={i}>
+                                            {"to" in link ? (
+                                                <Link to={link.to} className="text-sm text-white/70 hover:text-white">
+                                                    {link.label}
+                                                </Link>
+                                            ) : (
+                                                <a href={externalLink.href} className="text-sm text-white/70 hover:text-white">{externalLink.label}</a>
+                                            )}
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
                     ))}
@@ -78,13 +82,15 @@ const Footer = () => {
                 <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
                     <p className="text-xs text-white">{footerData.bottom.copyright}</p>
                     <div className="flex gap-4 flex-wrap justify-center">
-                        {footerData.bottom.links.map((link, i) => (
-                            link.to ? (
+                        {footerData.bottom.links.map((link: FooterLink, i) => {
+                            const externalLink = link as { label: string; href: string };
+
+                            return "to" in link ? (
                                 <Link key={i} to={link.to} className="text-xs text-white/50 hover:text-white/70">{link.label}</Link>
                             ) : (
-                                <a key={i} href={link.href} className="text-xs text-white/50 hover:text-white/70">{link.label}</a>
-                            )
-                        ))}
+                                <a key={i} href={externalLink.href} className="text-xs text-white/50 hover:text-white/70">{externalLink.label}</a>
+                            );
+                        })}
                     </div>
                 </div>
 

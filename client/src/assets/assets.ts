@@ -52,7 +52,29 @@ export const appPromoBannerData = {
     description: "Download the Instacart app for exclusive deals, real-time tracking, and the freshest selection delivered right to your door.",
 };
 
-export const footerData = {
+export type FooterLink =
+    | { label: string; to: string }
+    | { label: string; href: string };
+
+export const footerData: {
+    brand: {
+        description: string;
+        socials: Array<{ icon: typeof SiFacebook | typeof SiX | typeof SiInstagram; link: string }>;
+    };
+    sections: Array<{
+        title: string;
+        links: FooterLink[];
+    }>;
+    contact: Array<{
+        icon: typeof MapPinIcon | typeof PhoneIcon | typeof MailIcon;
+        text: string;
+        href?: string;
+    }>;
+    bottom: {
+        copyright: string;
+        links: FooterLink[];
+    };
+} = {
     brand: {
         description: "Bringing fresh, organic groceries straight from local farms to your doorstep. Nourish your home with Earth's finest.",
         socials: [
